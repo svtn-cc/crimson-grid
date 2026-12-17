@@ -1,15 +1,15 @@
 
 /datum/quirk/darkpack/undocumented
 	name = "Undocumented"
-	desc = "For one reason or another, you just don't have valid identification! The cops might take issue with this."
+	desc = "Так уж вышло, что действительных документов у вас нет. Полиции это может не понравиться."
 	ttrpg_sources = list(/datum/source_book/homebrew = WE_MADE_IT_UP)
 	value = 0
 	quirk_flags = QUIRK_HUMAN_ONLY|QUIRK_HIDE_FROM_SCAN
 	icon = FA_ICON_FILE_CIRCLE_QUESTION
 	mob_trait = TRAIT_UNDOCUMENTED
-	gain_text = span_warning("You feel poorly documented.")
-	lose_text = span_notice("You feel well documented.")
-	failure_message = "I can't believe I forgot to look for my ID there!"
+	gain_text = span_warning("У вас нет документов.")
+	lose_text = span_notice("Документы снова при вас.")
+	failure_message = "Надо же, документы всё это время лежали тут!"
 
 /datum/quirk/darkpack/undocumented/add()
 	. = ..()

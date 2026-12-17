@@ -2,8 +2,8 @@
 import { CheckboxInput, type FeatureToggle } from '../base';
 
 export const spawn_without_wallet: FeatureToggle = {
-  name: 'Spawn without Wallet',
+  name: 'Без бумажника',
   description:
-    'If checked, your character will not spawn with a wallet to hold relevant job items. Those items will be quick equipped if possible.',
+    'Персонаж появится без бумажника. Рабочие вещи, которые лежали бы в нём, по возможности сразу окажутся на персонаже.',
   component: CheckboxInput,
 };

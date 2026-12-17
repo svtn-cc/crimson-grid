@@ -18,6 +18,7 @@
 	maximal_generation = 11
 	maximum_immortal_age = 100
 	minimum_masquerade = 0
+	allowed_splats = list(SPLAT_GHOUL)	//CORVAX EDIT V20
 
 /datum/outfit/job/vampire/janitor
 	name = JOB_STREET_JANITOR

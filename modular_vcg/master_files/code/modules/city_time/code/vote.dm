@@ -7,14 +7,14 @@
 /datum/vote/extend_night/can_be_initiated(forced)
 	. = ..()
 	if(. == VOTE_AVAILABLE && night_has_ended())
-		return "The night has already ended."
+		return "Ночь уже закончилась."
 
 /datum/vote/extend_night/create_vote(mob/vote_creator)
 	if(!vote_creator || GLOB.admin_datums[vote_creator.ckey])
 		return ..()
 
 	if(called_by_ckey[vote_creator.ckey])
-		to_chat(vote_creator, span_warning("You've already called an Extend Night vote this round."))
+		to_chat(vote_creator, span_warning("Вы уже предлагали продлить ночь в этом раунде."))
 		return FALSE
 
 	. = ..()

@@ -65,7 +65,7 @@
 /obj/item/card/credit/examine(mob/user)
 	. = ..()
 	if(registered_account)
-		. += span_notice("На карте выбито имя: [registered_account.account_id].")
+		. += span_notice("На карте выбит номер счёта: [registered_account.account_id].")
 
 /obj/item/card/credit/GetCreditCard()
 	return src

@@ -202,7 +202,7 @@
 	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are unable to transform!"))
+		to_chat(owner, span_warning("Превращение сорвалось!"))
 		return FALSE
 
 /datum/discipline_power/serpentis/the_form_of_the_cobra/activate()

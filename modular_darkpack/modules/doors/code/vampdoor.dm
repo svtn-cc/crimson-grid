@@ -196,7 +196,7 @@
 	if(initial(opacity))
 		set_opacity(TRUE)
 	layer = CLOSED_DOOR_LAYER // CRIMSON GRID ADD - Closed door is closed door layer, not THE ABOVE ALL MOB LAYER -> Default: layer = ABOVE_ALL_MOB_LAYER 4.7
-	to_chat(user, span_notice("Вы закрываете [src]."))
+	to_chat(user, span_notice("Вы закрываете [declent_ru(ACCUSATIVE)]."))
 	closed = TRUE
 	SEND_SIGNAL(src, COMSIG_AIRLOCK_CLOSE, force)
 
@@ -364,9 +364,9 @@
 			return
 	*/
 	if(need_key)
-		to_chat(user, span_notice("Вы пробуете открыть [src] при помощи [key_used.declent_ru(ACCUSATIVE)]."))
+		to_chat(user, span_notice("Вы пробуете открыть [declent_ru(ACCUSATIVE)] при помощи [key_used.declent_ru(GENITIVE)]."))
 	else
-		to_chat(user, span_notice("Вы поворачиваете замок [src]."))
+		to_chat(user, span_notice("Вы поворачиваете замок [declent_ru(GENITIVE)]."))
 
 	if(door_broken)
 		to_chat(user, span_warning("Двери здесь больше нет."))

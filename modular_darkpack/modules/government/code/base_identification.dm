@@ -41,7 +41,7 @@
 		return
 	var/roll_result = examine_roll.st_roll(user, src)
 	if(roll_result == ROLL_SUCCESS)
-		. += span_boldwarning("It looks like a crude counterfeit; this document is forged!")
+		. += span_boldwarning("Это грубая подделка!")
 
 /obj/item/identification/proc/get_owner_information(mob/user)
 	return ""

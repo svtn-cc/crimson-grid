@@ -499,25 +499,25 @@
 
 /obj/item/clothing/under/vampire/pentex_suit
 	name = "\improper " + MAIN_EVIL_COMPANY + " suit"
-	desc = "Приличный костюм с зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY
+	desc = "Приличный костюм с зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_suit"
 	brand = "endron"
 
 /obj/item/clothing/under/vampire/pentex_suitskirt
 	name = "\improper " + MAIN_EVIL_COMPANY + " suitskirt"
-	desc = "Приличный костюм с юбкой и зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY
+	desc = "Приличный костюм с юбкой и зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_suitskirt"
 	brand = "endron"
 
 /obj/item/clothing/under/vampire/pentex_executive_suit
 	name = "\improper " + MAIN_EVIL_COMPANY + " executive suit"
-	desc = "Белый дизайнерский костюм с зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY
+	desc = "Белый дизайнерский костюм с зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_executivesuit"
 	brand = "endron"
 
 /obj/item/clothing/under/vampire/pentex_executiveskirt
 	name = "\improper " + MAIN_EVIL_COMPANY + " executive suitskirt"
-	desc = "Белый дизайнерский костюм с юбкой и зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY
+	desc = "Белый дизайнерский костюм с юбкой и зелёной рубашкой. На нём бирка " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_executiveskirt"
 	brand = "endron"
 

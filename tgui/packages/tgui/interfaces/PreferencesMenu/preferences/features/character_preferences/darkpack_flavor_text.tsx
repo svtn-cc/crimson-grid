@@ -78,40 +78,39 @@ export const exploitable_info: Feature<string> = {
 export const background_info: Feature<string> = {
   name: 'Досье (биография)',
   description:
-    'Доступно только вам и призракам. Писать можно что угодно: это пригодится, чтобы самому не забыть, что представляет собой ваш персонаж is.',
+    'Доступно только вам и призракам. Писать можно что угодно: это пригодится, чтобы самому не забыть, что представляет собой ваш персонаж.',
   component: FeatureTextInput,
 };
 
 export const illegal_identity: Feature<string> = {
-  name: 'Fake Name',
-  description:
-    'What name is going to be on your fake documents, if you have any?',
+  name: 'Имя в поддельных документах',
+  description: 'Какое имя будет в ваших поддельных документах, если они есть?',
   component: FeatureShortTextInput,
 };
 
 export const fake_age: Feature<string> = {
-  name: 'Fake Age',
+  name: 'Возраст в поддельных документах',
   description:
-    'What age is going to be on your fake documents, if you have any?',
+    'Какой возраст будет в ваших поддельных документах, если они есть?',
   component: FeatureShortTextInput,
 };
 
 export const fake_organ_donor: FeatureToggle = {
-  name: 'Fake Organ Donor',
+  name: 'Донор органов в поддельных документах',
   description:
-    'What organ donor status is going to be on your fake documents, if you have any?',
+    'Будете ли вы донором органов по поддельным документам, если они есть?',
   component: CheckboxInput,
 };
 
 export const fake_gender: Feature<string> = {
-  name: 'Fake Gender Marker',
+  name: 'Пол в поддельных документах',
   description:
-    'What gender marker is going to be on your fake documents, if you have any?',
+    'Какой пол будет указан в ваших поддельных документах, если они есть?',
   component: FeatureDropdownInput,
 };
 
 export const organ_donor: FeatureToggle = {
-  name: 'Organ Donor',
-  description: 'Are you an organ donor?',
+  name: 'Донор органов',
+  description: 'Вы донор органов?',
   component: CheckboxInput,
 };

@@ -41,8 +41,8 @@
 
 
 /datum/action/cooldown/power/gift/visions_of_duat
-	name = "Visions of Duat"
-	desc = "Spend one Gnosis and roll Perception + Occult to see and hear nearby ghosts for the rest of the scene."
+	name = "Видения Дуата"
+	desc = "Загляните за грань мира живых и увидьте призраков, что бродят рядом."
 	button_icon_state = "visions_of_duat"
 	cooldown_time = 10 SECONDS
 	handles_cooldown = TRUE
@@ -70,7 +70,7 @@
 	. = ..()
 	if(owner?.has_status_effect(/datum/status_effect/visions_of_duat))
 		if(feedback)
-			to_chat(owner, span_warning("[name] is already active!"))
+			to_chat(owner, span_warning("Вы и так видите мёртвых!"))
 		return FALSE
 
 /datum/action/cooldown/power/gift/visions_of_duat/proc/on_status_removed(mob/living/source, datum/status_effect/removed_effect)
@@ -101,14 +101,14 @@
 	ADD_TRAIT(owner, TRAIT_LOCAL_SIXTHSENSE, TRAIT_STATUS_EFFECT(id))
 	owner.update_sight()
 	owner.playsound_local(owner, 'modular_darkpack/modules/ritual_necromancy/sounds/necromancy1on.ogg', 50, FALSE)
-	to_chat(owner, span_notice("You peek beyond the Shroud."))
+	to_chat(owner, span_notice("Вы видите и слышите мёртвых."))
 
 /datum/status_effect/visions_of_duat/on_remove()
 	REMOVE_TRAIT(owner, TRAIT_GHOST_VISION, TRAIT_STATUS_EFFECT(id))
 	REMOVE_TRAIT(owner, TRAIT_LOCAL_SIXTHSENSE, TRAIT_STATUS_EFFECT(id))
 	owner.update_sight()
 	owner.playsound_local(owner, 'modular_darkpack/modules/ritual_necromancy/sounds/necromancy1off.ogg', 50, FALSE)
-	to_chat(owner, span_warning("Your vision returns to the mortal realm."))
+	to_chat(owner, span_warning("Мёртвые снова скрыты от вас."))
 	return ..()
 
 /atom/movable/screen/alert/status_effect/gift/visions_of_duat

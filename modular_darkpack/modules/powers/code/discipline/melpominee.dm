@@ -248,7 +248,9 @@
 
 /datum/discipline_power/melpominee/madrigal/pre_activation_checks(atom/target)
 	. = ..()
-	chosen_emotion = tgui_input_list(owner, "What emotion do you wish to incite?", "Madrigal", GLOB.emotion_to_quality)
+	// CORVAX EDIT CHANGE - Russian emotion labels. ORIGINAL: chosen_emotion = tgui_input_list(owner, "What emotion do you wish to incite?", "Madrigal", GLOB.emotion_to_quality)
+	var/list/emotion_labels = aura_emotion_labels()
+	chosen_emotion = emotion_labels[tgui_input_list(owner, "Какое чувство вы хотите пробудить?", "Мадригал", emotion_labels)]
 	if(!chosen_emotion)
 		owner.adjust_blood_pool(vitae_cost)
 		return FALSE
@@ -264,7 +266,7 @@
 	var/our_difficulty = 7
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		our_difficulty -= 2
-	var/our_power = SSroll.storyteller_roll_datum(owner, difficulty = our_difficulty, applic_stats = list(STAT_WITS, STAT_PERFORMANCE), numerical = TRUE)
+	var/our_power = SSroll.storyteller_roll_datum(owner, difficulty = our_difficulty, applic_stats = list(STAT_CHARISMA, STAT_PERFORMANCE), numerical = TRUE)	// CORVAX EDIT
 
 	for(var/mob/living/carbon/member in ohearers(7, owner))
 		audience += member

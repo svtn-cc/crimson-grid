@@ -34,17 +34,17 @@
 	flick("[base_icon_state]0", src)
 
 /obj/item/identification/passport/get_owner_information(mob/user)
-	var/id_examine = span_slightly_larger(separator_hr("Вы осматриваете [src]...</em>"))
+	var/id_examine = span_slightly_larger(separator_hr("Вы осматриваете [declent_ru(ACCUSATIVE)]..."))
 	id_examine += "<div class='img_by_text_container'>"
 	id_examine += "[icon2html(get_owner_id_photo(), user, extra_classes = "hugeicon")]"
 	id_examine += "<div class='img_text'>"
 	id_examine += span_notice(jointext(list(
 		" &bull; Имя: [owner]",
 		" &bull; Год рождения: [dob]",
-		" &bull; Страна выдачи: [country_of_origin]",
+		" &bull; Страна выдачи: [ru_origin_display(country_of_origin)]", // CORVAX EDIT CHANGE - Russian country names. ORIGINAL: " &bull; Страна выдачи: [country_of_origin]",
 		" &bull; Год выдачи: [issued_year]",
 		" &bull; Год окончания: [expiry_year]",
-		" &bull; Пол: [owner_gender]",
+		" &bull; Пол: [ru_document_gender(owner_gender)]", // CORVAX EDIT CHANGE - Russian gender marker. ORIGINAL: " &bull; Пол: [owner_gender]",
 	), "<br>"))
 	id_examine += "</div>" // container
 	id_examine += "</div>" // text

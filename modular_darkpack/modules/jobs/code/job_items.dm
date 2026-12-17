@@ -135,7 +135,7 @@
 
 /obj/item/card/archive
 	name = "scholar lanyard"
-	desc = "Знак любви к культуреture."
+	desc = "Знак любви к культуре."
 	icon = 'modular_darkpack/modules/jobs/icons/id_items.dmi'
 	icon_state = "grey_id"
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/jobs/icons/id_onfloors.dmi')
@@ -268,7 +268,7 @@
 
 /obj/item/card/police/sergeant
 	name = "police sergeant badge"
-	desc = "Золотая звезда с тонкой гравировкой, залитой десятикаратным золотом. Такие носят капитаны Департамента полиции Сан-Франциско."
+	desc = "Серебряная звезда с тонкой гравировкой. Такие носят сержанты Департамента полиции Сан-Франциско."
 
 	title_if_lastname_only = "Сержант"
 
@@ -387,25 +387,25 @@
 	name = "NPS Oversight Committee lanyard"
 	desc = "Вы провели в лесу достаточно времени, чтобы знать: ничто там вас не пугает. Кроме одного. Начальства."
 
-	title_if_lastname_only = "NPS Advisor"
+	title_if_lastname_only = "Советник"
 
 /obj/item/card/park_ranger/leader
 	name = "lead park ranger lanyard"
 	desc = "Это ваши леса и ваша земля. Берегите их."
 
-	title_if_lastname_only = "Lead Ranger"
+	title_if_lastname_only = "Старший рейнджер"
 
 /obj/item/card/park_ranger/guide
 	name = "park guide lanyard"
 	desc = "Запомните: лютых волков не бывает. По крайней мере, так вы говорите людям."
 
-	title_if_lastname_only = "Guide"
+	title_if_lastname_only = "Экскурсовод"
 
 /obj/item/card/park_ranger/biologist
 	name = "NPS Biologist lanyard"
 	desc = "Любите природу? Отлично, теперь её у вас на попечении целая уйма."
 
-	title_if_lastname_only = "Park Biologist"
+	title_if_lastname_only = "Биолог"
 
 /obj/item/card/pentex
 	name = MAIN_EVIL_COMPANY + " employee lanyard"

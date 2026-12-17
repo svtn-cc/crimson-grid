@@ -26,6 +26,9 @@
 /datum/quirk/proc/get_display_name()
 	return ru_name || name
 
+/datum/quirk/darkpack/undocumented
+	ru_name = "Без документов"
+
 /datum/quirk/bilingual
 	ru_name = "Дополнительный язык"
 
@@ -58,6 +61,23 @@
 	if(ru_name && new_list?["base"] != initial(name))
 		return
 	return ..()
+
+/datum/preference/choiced/fake_gender/compile_constant_data()
+	var/list/data = ..()
+	data[CHOICED_PREFERENCE_DISPLAY_NAMES] = list("M" = "Мужской", "F" = "Женский", "X" = "Не указан")
+	return data
+
+/// Gender marker of an identity document as printed on it
+/proc/ru_document_gender(marker)
+	var/static/list/labels = list("M" = "М", "F" = "Ж")
+	return labels[marker] || marker
+
+/// Country of origin of a passport, "State, United States" for Americans
+/proc/ru_origin_display(origin)
+	var/list/parts = splittext(origin, ", ")
+	if(length(parts) == 2)
+		return "[ru_us_state_names()[parts[1]] || parts[1]], [ru_country_names()[parts[2]] || parts[2]]"
+	return ru_country_names()[origin] || origin
 
 /datum/preference/external_choiced/compile_constant_data()
 	var/list/display_names = get_display_names()

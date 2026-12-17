@@ -84,9 +84,9 @@ SUBSYSTEM_DEF(map_vote)
 		total_votes += map_vote.choices[map_id]
 
 	if(!total_votes && length(map_vote.choices) > 1)
-		send_map_vote_notice("No votes were cast. Randomly selected - [span_bold(next_map_config.map_name)]")
+		send_map_vote_notice("Никто не проголосовал. Случайно выбрана карта [span_bold(next_map_config.get_display_name())].") // CORVAX EDIT CHANGE - Russian map name. ORIGINAL: send_map_vote_notice("No votes were cast. Randomly selected - [span_bold(next_map_config.map_name)]")
 	else
-		send_map_vote_notice("Map Selected - [span_bold(next_map_config.map_name)]")
+		send_map_vote_notice("Выбрана карта [span_bold(next_map_config.get_display_name())].") // CORVAX EDIT CHANGE - Russian map name. ORIGINAL: send_map_vote_notice("Map Selected - [span_bold(next_map_config.map_name)]")
 	// CRIMSON EDIT ADDITION END
 
 	// CRIMSON EDIT REMOVAL START

@@ -718,13 +718,13 @@
 //Pentex Overwear
 /obj/item/clothing/suit/vampire/pentex_labcoat
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "Белоснежный накрахмаленный халат. На груди вышит логотип " + MAIN_EVIL_COMPANY
+	desc = "Белоснежный накрахмаленный халат. На груди вышит логотип " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_closedlabcoat"
 	armor_type = /datum/armor/labcoat
 
 /obj/item/clothing/suit/vampire/pentex_labcoat_alt
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "Белоснежный накрахмаленный халат с зелёной отделкой. На груди вышит логотип " + MAIN_EVIL_COMPANY
+	desc = "Белоснежный накрахмаленный халат с зелёной отделкой. На груди вышит логотип " + MAIN_EVIL_COMPANY + "!"
 	icon_state = "pentex_labcoat_alt"
 	armor_type = /datum/armor/labcoat
 
