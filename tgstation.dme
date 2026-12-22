@@ -7354,6 +7354,7 @@
 #include "modular_corvax\modules\bugfixes\code\flight_on_death.dm"
 #include "modular_corvax\modules\bugfixes\code\gargoyle_wings_masquerade.dm"
 #include "modular_corvax\modules\bugfixes\code\jitter_z_change.dm"
+#include "modular_corvax\modules\bugfixes\code\morality_recalc.dm"
 #include "modular_corvax\modules\bugfixes\code\safe_image_urls.dm"
 #include "modular_corvax\modules\bugfixes\code\vitae_feeding_lock.dm"
 #include "modular_corvax\modules\bugfixes\code\wall_graffiti.dm"
