@@ -44,7 +44,7 @@
 	var/maximum = character.st_get_stat(STAT_PERMANENT_WILLPOWER)
 	var/current = character.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 	var/details = "Запас Воли: [current] / [maximum]"
-	if(current < maximum)
+	if(numina.recovery_timer && current < maximum)
 		details += "<br>До восстановления: [DisplayTimeText(timeleft(numina.recovery_timer))]"
 	openToolTip(usr, src, params, title = name, content = details)
 

@@ -38,7 +38,8 @@
 	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	RegisterSignal(parent, COMSIG_MOB_HUD_CREATED, PROC_REF(sync_candle))
 	RegisterSignal(parent, COMSIG_LIVING_REVIVE, PROC_REF(on_revive))
-	recovery_timer = addtimer(CALLBACK(src, PROC_REF(recover_willpower)), NUMINA_RECOVERY_INTERVAL, TIMER_LOOP | TIMER_STOPPABLE | TIMER_DELETE_ME)
+	// Willpower recovery is off for now. Uncomment to turn it back on.
+	// recovery_timer = addtimer(CALLBACK(src, PROC_REF(recover_willpower)), NUMINA_RECOVERY_INTERVAL, TIMER_LOOP | TIMER_STOPPABLE | TIMER_DELETE_ME)
 	for(var/path_id in selected_paths)
 		update_path(path_id)
 	sync_candle()
