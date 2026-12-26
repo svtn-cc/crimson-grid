@@ -136,6 +136,10 @@
 
 	data["player_whitelists"] = target_wl || list()
 	data["whitelist_definitions"] = get_whitelist_definitions()
+	// CORVAX EDIT ADD START - NUMINA
+#ifdef NUMINA_ENABLED
+	data["numina"] = numina_data()
+#endif // CORVAX EDIT ADD END
 
 	return data
 
@@ -170,6 +174,11 @@
 		return
 
 	switch(action)
+		// CORVAX EDIT ADD START - NUMINA
+#ifdef NUMINA_ENABLED
+		if("numina_admin")
+			return numina_act(ui.user, params)
+#endif // CORVAX EDIT ADD END
 		if("search_ckey")
 			var/search = params["ckey"]
 			if(!search)

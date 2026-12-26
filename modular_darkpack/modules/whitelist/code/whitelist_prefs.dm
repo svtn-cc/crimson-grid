@@ -82,6 +82,27 @@
 		"category" = "access",
 		"is_default" = defaults[WHITELIST_TIMELIMITS],
 	)
+	// CORVAX EDIT ADD START - NUMINA
+#ifdef NUMINA_ENABLED
+	defs[WHITELIST_NUMINA_PSYCHIC] = list(
+		"name" = "Numina: Psychic Phenomena",
+		"description" = "Allows a human to take Psychic Phenomena.",
+		"category" = "access",
+		"is_default" = defaults[WHITELIST_NUMINA_PSYCHIC],
+	)
+	defs[WHITELIST_NUMINA_HEDGE] = list(
+		"name" = "Numina: Hedge Magic",
+		"description" = "Allows a human to take Hedge Magic.",
+		"category" = "access",
+		"is_default" = defaults[WHITELIST_NUMINA_HEDGE],
+	)
+	defs[WHITELIST_TRUE_FAITH] = list(
+		"name" = "Numina: True Faith",
+		"description" = "Allows a human to take True Faith.",
+		"category" = "access",
+		"is_default" = defaults[WHITELIST_TRUE_FAITH],
+	)
+#endif // CORVAX EDIT ADD END
 
 
 	for(var/clan_name in GLOB.vampire_clan_list)

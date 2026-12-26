@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { BooleanLike } from 'tgui-core/react';
 import { Box, Button, Divider, DmIcon, Icon, Input, NumberInput, Section, Stack, Tooltip } from 'tgui-core/components';
+import { AdminPowerTabs, type AdminNuminaData } from '../corvax/AdminNumina'; // CORVAX EDIT ADD - NUMINA
 import { Window } from '../layouts';
 
 type DisciplineInfo = {
   name: string;
   desc: string;
   max_level: number;
-  rarity: 'rare' | 'common';
+  rarity?: 'rare' | 'common'; // CORVAX EDIT CHANGE - NUMINA
   icon?: string;
   icon_state?: string;
 };
@@ -29,6 +30,7 @@ type WhitelistDefinition = {
 };
 
 type Data = {
+  numina?: AdminNuminaData | null; // CORVAX EDIT ADD - NUMINA
   target_ckey: string;
   selected_slot: number;
   not_found: boolean;
@@ -67,7 +69,7 @@ type Data = {
   whitelist_definitions: Record<string, WhitelistDefinition>;
 };
 
-type DisciplineCardProps = {
+export type DisciplineCardProps = { // CORVAX EDIT CHANGE - NUMINA
   path: string;
   discipline: DisciplineInfo;
   level: number;
@@ -77,6 +79,10 @@ type DisciplineCardProps = {
   isAdditional: boolean;
   onDotClick: (position: number) => void;
   onRemove: (path: string) => void;
+  // CORVAX EDIT ADD START - NUMINA
+  category?: string;
+  disabled?: boolean;
+  // CORVAX EDIT ADD END
 };
 
 function DisciplineCard(props: DisciplineCardProps) {
@@ -94,7 +100,7 @@ function DisciplineCard(props: DisciplineCardProps) {
     >
 
       <Section style={{ height: '100%', position: 'relative' }}>
-        {!!isOwned && (
+        {!!isOwned && !props.disabled && ( // CORVAX EDIT CHANGE - NUMINA
           <Icon
             name="times"
             color="red"
@@ -130,7 +136,7 @@ function DisciplineCard(props: DisciplineCardProps) {
                     </Box>
                   )}
                   <Box color={isRare ? 'red' : 'label'} textAlign="center">
-                    {isRare ? 'Rare Discipline' : 'Common Discipline'}
+                    {props.category ?? (isRare ? 'Rare Discipline' : 'Common Discipline') /* CORVAX EDIT CHANGE - NUMINA */}
                   </Box>
                   {discipline.desc}
                 </>
@@ -154,7 +160,7 @@ function DisciplineCard(props: DisciplineCardProps) {
                 </Box>
               )}
               <Box inline color={isRare ? 'red' : 'label'}>
-                {isRare ? 'Rare' : 'Common'}
+                {props.category ?? (isRare ? 'Rare' : 'Common') /* CORVAX EDIT CHANGE - NUMINA */}
               </Box>
             </Box>
           </Stack.Item>
@@ -168,8 +174,8 @@ function DisciplineCard(props: DisciplineCardProps) {
                     <Icon
                       name="circle"
                       color={filled ? 'white' : 'rgba(255,255,255,0.18)'}
-                      onClick={() => onDotClick(position)}
-                      style={{ cursor: 'pointer', fontSize: '11px', margin: '0 1px' }}
+                      onClick={props.disabled ? undefined : () => onDotClick(position)} // CORVAX EDIT CHANGE - NUMINA
+                      style={{ cursor: props.disabled ? 'default' : 'pointer', fontSize: '11px', margin: '0 1px' }} // CORVAX EDIT CHANGE - NUMINA
                     />
                   </Stack.Item>
                 );
@@ -607,6 +613,16 @@ export function AdminPreferenceEditor() {
                 {/* CORVAX EDIT ADD END */}
 
                 <Divider />
+                {/* CORVAX EDIT ADD START - NUMINA */}
+                <AdminPowerTabs
+                  key={target_ckey}
+                  ckey={target_ckey}
+                  characterName={character_name}
+                  slot={selected_slot}
+                  sheet={data.numina}
+                  Card={DisciplineCard}
+                >
+                {/* CORVAX EDIT ADD END */}
                 {is_editing_character ? (
                   <Section>
                     <Stack vertical align="center" py={4}>
@@ -698,6 +714,7 @@ export function AdminPreferenceEditor() {
                     )}
                   </>
                 )}
+                </AdminPowerTabs>{/* CORVAX EDIT ADD - NUMINA */}
               </>
             )}
           </Stack.Item>

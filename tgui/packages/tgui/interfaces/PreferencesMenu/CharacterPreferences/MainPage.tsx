@@ -778,7 +778,7 @@ export function MainPage(props: MainPageProps) {
                   : baseSelect;
               // DARKPACK EDIT END
               // DARKPACK EDIT START - lock icons for whitelisted clans
-              const isChoiceLocked =
+              let isChoiceLocked = // CORVAX EDIT CHANGE - NUMINA. ORIGINAL: const isChoiceLocked =
                 clothingKey === 'vampire_clan'
                   ? (choice: string) => {
                       const whitelistId = data.clan_names_to_key[choice];
@@ -790,6 +790,16 @@ export function MainPage(props: MainPageProps) {
                     }
                   : undefined;
               // DARKPACK EDIT END
+              // CORVAX EDIT ADD START - NUMINA
+              if (clothingKey === 'numina_selection') {
+                isChoiceLocked = (choice: string) =>
+                  choice !== 'numina_none' &&
+                  !whitelistSet.has(
+                    // Psychic and Hedge whitelists share their class IDs.
+                    choice === 'numina_faith' ? 'true_faith' : choice,
+                  );
+              }
+              // CORVAX EDIT ADD END
               return (
                 <Stack.Item key={clothingKey}>
                   {!catalog ? (

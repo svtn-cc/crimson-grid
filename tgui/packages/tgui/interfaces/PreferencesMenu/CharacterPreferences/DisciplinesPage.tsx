@@ -3,12 +3,15 @@ import { useBackend } from 'tgui/backend';
 import { Box, Collapsible, DmIcon, Icon, Section, Stack, Tooltip } from 'tgui-core/components';
 
 import { LoadingScreen } from '../../common/LoadingScreen';
-import type { DisciplineInfo, PreferencesMenuData } from '../types';
+import type { DisciplineInfo, NuminaPath, PreferencesMenuData } from '../types'; // CORVAX EDIT CHANGE - NUMINA
 import type { ServerData } from '../types';
 import { useServerPrefs } from '../useServerPrefs';
 
 type DisciplineCardProps = {
-  discipline: DisciplineInfo;
+  // CORVAX EDIT CHANGE START - NUMINA
+  discipline: DisciplineInfo | NuminaPath;
+  locked?: boolean;
+  // CORVAX EDIT CHANGE END
   isClanDiscipline: boolean;
   clanName: string | null;
   isGhoul: boolean;
@@ -21,7 +24,10 @@ type DisciplineCardProps = {
 function DisciplineCard(props: DisciplineCardProps) {
   const { discipline, isClanDiscipline, clanName, isGhoul, level, pointsAvailable, pointsSpent, onDotClick } = props;
   const pointsRemaining = pointsAvailable - pointsSpent;
-  const isRare = discipline.rarity === 'rare';
+  // CORVAX EDIT CHANGE START - NUMINA
+  const numina = 'ranks' in discipline ? discipline : null;
+  const isRare = 'rarity' in discipline && discipline.rarity === 'rare';
+  // CORVAX EDIT CHANGE END
   const maxLevel = isGhoul && isClanDiscipline ? 1 : discipline.max_level; // ghouls only get to assign 1 point in each
 
   return (
@@ -54,9 +60,19 @@ function DisciplineCard(props: DisciplineCardProps) {
                       (Клановая дисциплина: {clanName})
                     </Box>
                   )}
-                  <Box color={isRare ? 'red' : 'label'} textAlign="center">
-                    {isRare ? 'Редкая дисциплина' : 'Обычная дисциплина'}
-                  </Box>
+                  {/* CORVAX EDIT CHANGE START - NUMINA */}
+                  {numina ? (
+                    numina.ranks.map((rank, index) => (
+                      <Box key={rank.name}>
+                        <b>{index + 1}. {rank.name}</b>: {rank.roll}
+                      </Box>
+                    ))
+                  ) : (
+                    <Box color={isRare ? 'red' : 'label'} textAlign="center">
+                      {isRare ? 'Редкая дисциплина' : 'Обычная дисциплина'}
+                    </Box>
+                  )}
+                  {/* CORVAX EDIT CHANGE END */}
                   {discipline.desc.split('\n').map((line, i) => (
                     <Box key={i}>{line}</Box>
                   ))}
@@ -81,7 +97,8 @@ function DisciplineCard(props: DisciplineCardProps) {
                 </Box>
               )}
               <Box inline color={isRare ? 'red' : 'label'}>
-                {isRare ? 'Редкая' : 'Обычная'}
+                {/* CORVAX EDIT CHANGE - NUMINA */}
+                {numina ? 'Нумина' : isRare ? 'Редкая' : 'Обычная'}
               </Box>
             </Box>
           </Stack.Item>
@@ -92,7 +109,7 @@ function DisciplineCard(props: DisciplineCardProps) {
                 const filled = position <= level;
                 const wouldIncrease = position > level;
                 const canAfford = pointsRemaining >= position - level;
-                const clickable = filled || canAfford;
+                const clickable = !props.locked && (filled || canAfford); // CORVAX EDIT CHANGE - NUMINA
                 return (
                   <Stack.Item key={i}>
                     <Icon
@@ -141,6 +158,47 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
   const pointsAvailable = isGhoul
     ? Math.max(3, disciplineEntries.length)
     : data.discipline_points_available ?? 12;
+  // CORVAX EDIT ADD START - NUMINA
+  return (
+    <DisciplineGrid
+      title="Дисциплины"
+      tier={tier}
+      tierDetails={tierDetails}
+      entries={disciplineEntries}
+      levels={disciplineLevels}
+      pointsAvailable={pointsAvailable}
+      pointsSpent={pointsSpent}
+      clanDisciplines={clanDisciplines}
+      clanName={clanName}
+      isGhoul={isGhoul}
+      onDotClick={handleDotClick}
+    />
+  );
+}
+
+type GridProps = {
+  title: string;
+  tier: string;
+  tierDetails: string;
+  entries: [string, DisciplineInfo | NuminaPath][];
+  levels: Record<string, number>;
+  pointsAvailable: number;
+  pointsSpent: number;
+  clanDisciplines?: Set<string>;
+  clanName?: string | null;
+  isGhoul?: boolean;
+  hint?: string;
+  locked?: boolean;
+  onDotClick: (path: string, position: number, level: number) => void;
+};
+
+export function DisciplineGrid(props: GridProps) {
+  const {
+    tier, tierDetails, entries: disciplineEntries, levels: disciplineLevels,
+    pointsAvailable, pointsSpent, clanDisciplines, clanName = null,
+    isGhoul = false, onDotClick: handleDotClick,
+  } = props;
+  // CORVAX EDIT ADD END
   const pointsRemaining = pointsAvailable - pointsSpent;
   const overBudget = pointsSpent > pointsAvailable;
 
@@ -163,7 +221,7 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
         <Stack vertical align="center">
           <Stack.Item>
             <Box fontSize={1.5} bold textAlign="center">
-              Дисциплины
+              {props.title} {/* CORVAX EDIT CHANGE - NUMINA */}
             </Box>
           </Stack.Item>
           <Stack.Item>
@@ -192,14 +250,17 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
       <Stack.Item>
         <Box color="label" textAlign="center">
           <i>
-            {isGhoul
+            {/* CORVAX EDIT CHANGE START - NUMINA */}
+            {props.hint ?? (isGhoul
               ? 'Гулю доступна только одна точка в каждой дисциплине. Чтобы получить больше, гуль должен пройти Становление.'
-              : 'Запас точек зависит от того, сколько лет Сородич провёл в не-жизни: чем он старше, тем больше точек можно распределить.'}
+              : 'Запас точек зависит от того, сколько лет Сородич провёл в не-жизни: чем он старше, тем больше точек можно распределить.')}
+            {/* CORVAX EDIT CHANGE END */}
           </i>
         </Box>
         <Box color="label" textAlign="center">
           <i>
-            Наведите курсор на название дисциплины, чтобы увидеть, какие характеристики она использует. Пассивные силы не требуют броска.
+            {/* CORVAX EDIT CHANGE - NUMINA */}
+            Наведите курсор на название {props.hint ? 'Пути' : 'дисциплины'}, чтобы увидеть, какие характеристики используются. Пассивные силы не требуют броска.
           </i>
         </Box>
       </Stack.Item>
@@ -218,7 +279,8 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
               <DisciplineCard
                 key={path}
                 discipline={discipline}
-                isClanDiscipline={clanDisciplines.has(path)}
+                isClanDiscipline={clanDisciplines?.has(path) ?? false} // CORVAX EDIT CHANGE - NUMINA
+                locked={props.locked} // CORVAX EDIT ADD - NUMINA
                 clanName={clanName}
                 isGhoul={isGhoul}
                 level={level}

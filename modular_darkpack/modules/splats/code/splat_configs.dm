@@ -86,6 +86,13 @@ GLOBAL_LIST_EMPTY(default_player_whitelists)
 
 			defs[splat_id] = !splat.requires_whitelist()
 
+		// CORVAX EDIT ADD START - NUMINA
+#ifdef NUMINA_ENABLED
+		defs[WHITELIST_NUMINA_PSYCHIC] = FALSE
+		defs[WHITELIST_NUMINA_HEDGE] = FALSE
+		defs[WHITELIST_TRUE_FAITH] = FALSE
+#endif // CORVAX EDIT ADD END
+
 		var/list/clan_whitelist_values = CONFIG_GET(keyed_list/whitelisted_clans)
 		for(var/clan_name in GLOB.vampire_clan_list)
 			var/datum/subsplat/vampire_clan/clan = get_vampire_clan(clan_name)

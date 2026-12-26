@@ -14,6 +14,12 @@
 	var/datum/st_stat/freebie/budget = preference_storyteller_stats[STAT_FREEBIE_POINTS]
 	if(budget && budget.get_points() < 0)
 		return "Нельзя войти в игру с отрицательным числом свободных пунктов! Исправьте настройки персонажа."
+	// CORVAX EDIT ADD START - NUMINA. Admins can grant Paths the account has no whitelist for.
+#ifdef NUMINA_ENABLED
+	var/numina_problem = get_numina_access_problem()
+	if(numina_problem)
+		return numina_problem
+#endif // CORVAX EDIT ADD END
 	return get_discipline_overspend_problem()
 
 /// Why the discipline dots exceed the budget of the sheet, or null. Same rule as the ready button.

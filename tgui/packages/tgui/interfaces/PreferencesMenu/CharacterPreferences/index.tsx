@@ -14,6 +14,7 @@ import { SplatsPage } from './SplatsPage'; // DARKPACK EDIT CHANGE - SPLATS
 import { StatsPage } from './Stats'; // DARKPACK EDIT ADD
 import { DisciplinesPage } from './DisciplinesPage'; // DARKPACK EDIT ADD
 import { VoicePage } from './VoicePage'; // CORVAX EDIT ADD - TTS
+import { NuminaPage } from './NuminaPage'; // CORVAX EDIT ADD - NUMINA
 
 enum Page {
   Antags,
@@ -25,6 +26,7 @@ enum Page {
   Stats, // DARKPACK EDIT ADD
   Disciplines, // DARKPACK EDIT ADD
   Voice, // CORVAX EDIT ADD - TTS
+  Numina, // CORVAX EDIT ADD - NUMINA
 }
 
 type ProfileProps = {
@@ -82,7 +84,13 @@ function CharacterProfiles(props: ProfileProps) {
 export function CharacterPreferenceWindow(props) {
   const { act, data } = useBackend<PreferencesMenuData>();
 
-  const [currentPage, setCurrentPage] = useState(Page.Main);
+  // CORVAX EDIT CHANGE START - NUMINA
+  const [requestedPage, setCurrentPage] = useState(Page.Main);
+  const currentPage =
+    requestedPage === Page.Numina && !data.numina
+      ? Page.Main
+      : requestedPage;
+  // CORVAX EDIT CHANGE END
 
   let pageContents;
 
@@ -122,6 +130,12 @@ export function CharacterPreferenceWindow(props) {
       pageContents = <DisciplinesPage />;
       break;
     // DARKPACK EDIT ADD END
+
+    // CORVAX EDIT ADD START - NUMINA
+    case Page.Numina:
+      pageContents = <NuminaPage key={data.active_slot} />;
+      break;
+    // CORVAX EDIT ADD END
 
     // CORVAX EDIT ADD START - TTS
     case Page.Voice:
@@ -193,6 +207,20 @@ export function CharacterPreferenceWindow(props) {
           {
             // DARKPACK EDIT END
           }
+
+          {/* CORVAX EDIT ADD START - NUMINA */}
+          {!!data.numina && (
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Numina}
+                setPage={setCurrentPage}
+              >
+                Нумина
+              </PageButton>
+            </Stack.Item>
+          )}
+          {/* CORVAX EDIT ADD END */}
 
           <Stack.Item grow>
             <PageButton

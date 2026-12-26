@@ -215,7 +215,29 @@ export type CharacterPreferencesData = {
   randomization: Record<string, RandomSetting>;
 };
 
+// CORVAX EDIT ADD START - NUMINA
+export type NuminaSelection = {
+  class: string;
+  paths: Record<string, number>;
+};
+
+export type NuminaSheet = {
+  name: string;
+  budget: number;
+  locked: BooleanLike;
+  selection: NuminaSelection;
+  granted: string[];
+};
+
+export type NuminaPath = Omit<DisciplineInfo, 'rarity'> & {
+  id: string;
+  class_id: string;
+  ranks: { name: string; roll: string }[];
+};
+// CORVAX EDIT ADD END
+
 export type PreferencesMenuData = {
+  numina?: NuminaSheet | null; // CORVAX EDIT ADD - NUMINA
   character_preview_view: string;
   character_profiles: (string | null)[];
 
@@ -325,6 +347,7 @@ export type TtsData = {
 // CORVAX EDIT ADD END
 
 export type ServerData = {
+  numina?: NuminaPath[]; // CORVAX EDIT ADD - NUMINA
   jobs: {
     departments: Record<string, Department>;
     jobs: Record<string, Job>;

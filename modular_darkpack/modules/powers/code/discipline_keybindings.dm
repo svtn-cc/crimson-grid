@@ -121,6 +121,11 @@
 		return
 
 	for (var/discipline_type in valid_subtypesof(/datum/discipline))
+		// CORVAX EDIT ADD START - NUMINA. Numina keybinds would look up a vampire splat a mortal lacks.
+#ifdef NUMINA_ENABLED
+		if(ispath(discipline_type, /datum/discipline/numina))
+			continue
+#endif // CORVAX EDIT ADD END
 		// Special case since Torpor has only one level
 		if (discipline_type == /datum/discipline/torpor)
 			var/datum/keybinding/discipline_power/torpor_kb = new
